@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Engram (印迹) — Edge-Assisted Temporal Memory Agent</title>
+  <desc id="banner-desc">Hero banner for Engram, an edge-assisted temporal memory agent that captures fleeting traces on iOS and macOS, consolidates evolving beliefs, and recalls with white-box provenance.</desc>
+
+  <defs>
+    <!-- Primary Obsidian-Slate Surface Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="52%" stop-color="#0D1424"/>
+      <stop offset="100%" stop-color="#0A101D"/>
+    </linearGradient>
+
+    <!-- Atmospheric Radial Glows -->
+    <radialGradient id="glowCyan" cx="76%" cy="34%" r="42%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1424" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowIndigo" cx="88%" cy="72%" r="40%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1424" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowLeft" cx="14%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="activeNodeHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Border & Accent Gradients -->
+    <linearGradient id="frameStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="72%" stop-color="#818CF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="markGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <linearGradient id="markBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0B1222"/>
+    </linearGradient>
+
+    <linearGradient id="cjkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+
+    <linearGradient id="spineGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569" stop-opacity="0.45"/>
+      <stop offset="48%" stop-color="#818CF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="echoArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <linearGradient id="pillStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Subtle Architectural Dot Grid -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#94A3B8" opacity="0.14"/>
+    </pattern>
+
+    <!-- Mask to softly fade dot grid toward edges -->
+    <radialGradient id="gridFade" cx="72%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect x="0" y="0" width="1200" height="320" fill="url(#gridFade)"/>
+    </mask>
+
+    <!-- Outer rounded container clip -->
+    <clipPath id="bannerClip">
+      <rect x="1" y="1" width="1198" height="318" rx="20"/>
+    </clipPath>
+
+    <!-- Soft Glow Filter -->
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Base Obsidian Canvas -->
+    <rect x="1" y="1" width="1198" height="318" rx="20" fill="url(#bgGrad)"/>
+
+    <!-- Ambient Atmospheric Glows -->
+    <rect x="1" y="1" width="1198" height="318" fill="url(#glowLeft)"/>
+    <rect x="1" y="1" width="1198" height="318" fill="url(#glowCyan)"/>
+    <rect x="1" y="1" width="1198" height="318" fill="url(#glowIndigo)"/>
+
+    <!-- Subtle Dot Grid -->
+    <rect x="1" y="1" width="1198" height="318" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+
+    <!-- Subtle Top Specular Hairline -->
+    <rect x="120" y="1.2" width="960" height="1.6" rx="0.8" fill="url(#topSheen)"/>
+
+    <!-- ================================================================ -->
+    <!-- RIGHT-SIDE NEURAL-TRACE & TEMPORAL CONSTELLATION MOTIF           -->
+    <!-- ================================================================ -->
+    <g id="constellation" transform="translate(0, 0)">
+      <!-- Concentric Temporal Orbits centered around Active Engram (1050, 128) -->
+      <circle cx="1050" cy="128" r="56" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.24"/>
+      <circle cx="1050" cy="128" r="106" fill="none" stroke="#818CF8" stroke-width="0.9" opacity="0.14"/>
+      <circle cx="1050" cy="128" r="162" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="2 7" opacity="0.16"/>
+      <circle cx="1050" cy="128" r="224" fill="none" stroke="#475569" stroke-width="0.7" opacity="0.11"/>
+
+      <!-- Subtle Horizontal Time Axis Baseline -->
+      <line x1="808" y1="242" x2="1152" y2="242" stroke="#334155" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+      <polygon points="1156,242 1149,239 1149,245" fill="#475569" opacity="0.7"/>
+      <text x="1156" y="258" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#64748B">TEMPORAL LINEAGE</text>
+
+      <!-- Gossamer Synaptic Provenance Edges (Raw Traces -> Engram Versions) -->
+      <g fill="none" stroke-linecap="round">
+        <!-- Trace A -> v1 -->
+        <path d="M 832 152 Q 838 190 864 214" stroke="#64748B" stroke-width="1" opacity="0.38"/>
+        <!-- Trace B -> v2 -->
+        <path d="M 884 82 Q 920 116 956 172" stroke="#818CF8" stroke-width="1" opacity="0.34"/>
+        <!-- Trace C -> v2 & v3 -->
+        <path d="M 1018 66 Q 992 118 956 172" stroke="#818CF8" stroke-width="1" opacity="0.24"/>
+        <path d="M 1018 66 Q 1038 92 1050 128" stroke="#38BDF8" stroke-width="1.1" opacity="0.4"/>
+        <!-- Trace D -> v3 -->
+        <path d="M 1134 78 Q 1098 106 1050 128" stroke="#38BDF8" stroke-width="1.1" opacity="0.42"/>
+        <!-- Trace E -> v3 -->
+        <path d="M 1128 202 Q 1094 166 1050 128" stroke="#6366F1" stroke-width="1.1" opacity="0.38"/>
+        <!-- Synapse link v2 -> Trace E -->
+        <path d="M 956 172 Q 1044 206 1128 202" stroke="#6366F1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.32"/>
+      </g>
+
+      <!-- Proactive Echo Spark Arc (Cross-Time Connection: Older Trace B -> Active Engram v3) -->
+      <path d="M 884 82 C 942 42, 1018 52, 1050 128" fill="none" stroke="url(#echoArcGrad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Echo 4-point Spark Star at arc apex -->
+      <g transform="translate(964, 57)">
+        <circle cx="0" cy="0" r="14" fill="url(#amberHalo)"/>
+        <path d="M 0 -6.5 L 1.6 -1.6 L 6.5 0 L 1.6 1.6 L 0 6.5 L -1.6 1.6 L -6.5 0 L -1.6 -1.6 Z" fill="#FBBF24" filter="url(#softGlow)"/>
+      </g>
+
+      <!-- Main Temporal Evolution Spine: v1 (superseded) -> v2 (evolved) -> v3 (active) -->
+      <!-- Segment v1 -> v2 (superseded chain) -->
+      <path d="M 864 214 C 896 208, 922 190, 956 172" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+      <!-- Segment v2 -> v3 (active consolidation) -->
+      <path d="M 956 172 C 994 152, 1016 144, 1050 128" fill="none" stroke="url(#spineGrad)" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Fleeting Raw Trace Nodes -->
+      <g>
+        <circle cx="832" cy="152" r="3.5" fill="#1E293B" stroke="#64748B" stroke-width="1.4"/>
+        <circle cx="884" cy="82" r="4" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+        <circle cx="1018" cy="66" r="3.5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+        <circle cx="1134" cy="78" r="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+        <circle cx="1128" cy="202" r="3.5" fill="#1E293B" stroke="#818CF8" stroke-width="1.4"/>
+      </g>
+
+      <!-- Node v1: Superseded Engram -->
+      <g transform="translate(864, 214)">
+        <circle cx="0" cy="0" r="11" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="4" fill="#64748B"/>
+        <text x="0" y="24" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">v1</text>
+      </g>
+
+      <!-- Node v2: Intermediate Evolving Engram -->
+      <g transform="translate(956, 172)">
+        <circle cx="0" cy="0" r="14" fill="#0F172A" stroke="#818CF8" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="5.5" fill="#818CF8"/>
+        <text x="0" y="27" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">v2</text>
+      </g>
+
+      <!-- Node v3: Active Consolidated Engram (Focal Point) -->
+      <g transform="translate(1050, 128)">
+        <circle cx="0" cy="0" r="44" fill="url(#activeNodeHalo)"/>
+        <circle cx="0" cy="0" r="24" fill="#0C172B" stroke="url(#markGrad)" stroke-width="2.2"/>
+        <!-- Inner crystalline hexagon -->
+        <polygon points="0,-13 11.2,-6.5 11.2,6.5 0,13 -11.2,6.5 -11.2,-6.5" fill="#132340" stroke="#38BDF8" stroke-width="1.4"/>
+        <circle cx="0" cy="0" r="4.5" fill="#E0F2FE" filter="url(#softGlow)"/>
+        <text x="0" y="38" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#7DD3FC">v3</text>
+      </g>
+
+      <!-- Crisp Floating Micro-Labels on Constellation -->
+      <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">
+        <!-- Active status badge near v3 -->
+        <rect x="1084" y="117" width="66" height="22" rx="11" fill="#0B1D33" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="1096" cy="128" r="3" fill="#22D3EE"/>
+        <text x="1104" y="131.5" fill="#A5F3FC" font-weight="600">active</text>
+
+        <!-- Echo spark label -->
+        <text x="980" y="45" fill="#FCD34D" opacity="0.9">echo spark</text>
+
+        <!-- Trace label -->
+        <text x="820" y="140" fill="#64748B">trace</text>
+      </g>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- LEFT-SIDE BRAND TYPOGRAPHY & ARCHITECTURAL IDENTITY              -->
+    <!-- ================================================================ -->
+    <g id="hero-copy">
+      <!-- Top Eyebrow Pill Badge -->
+      <g transform="translate(56, 44)">
+        <rect x="0" y="0" width="340" height="28" rx="14" fill="#0E1B33" fill-opacity="0.92" stroke="url(#pillStroke)" stroke-width="1"/>
+        <circle cx="16" cy="14" r="3.5" fill="#22D3EE" filter="url(#softGlow)"/>
+        <text x="28" y="17.8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="10.8" font-weight="600" letter-spacing="1.35" fill="#BAE6FD">EDGE-ASSISTED TEMPORAL MEMORY AGENT</text>
+      </g>
+
+      <!-- Brand Logomark + Engram | 印迹 Title Lockup -->
+      <g transform="translate(56, 98)">
+        <!-- Geometric Engram Emblem (56x56) -->
+        <rect x="0" y="0" width="56" height="56" rx="14" fill="url(#markBg)" stroke="url(#markGrad)" stroke-width="1.5"/>
+        <!-- Subtle inner temporal rings + neural trace mark -->
+        <circle cx="28" cy="28" r="18" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="32 12" opacity="0.5"/>
+        <path d="M 17 34 C 21 22, 27 22, 31 28 C 34 32, 37 26, 40 20" fill="none" stroke="url(#markGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="17" cy="34" r="2.6" fill="#94A3B8"/>
+        <circle cx="30" cy="27" r="3" fill="#818CF8"/>
+        <circle cx="40" cy="20" r="3.6" fill="#38BDF8" filter="url(#softGlow)"/>
+
+        <!-- Primary Wordmark: Engram -->
+        <text x="74" y="45" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="52" font-weight="700" letter-spacing="-1.4" fill="#F8FAFC">Engram</text>
+
+        <!-- Vertical Hairline Divider -->
+        <line x1="274" y1="10" x2="274" y2="47" stroke="#334155" stroke-width="1.4"/>
+
+        <!-- Chinese Brand Mark: 印迹 -->
+        <text x="292" y="41" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Display', 'Inter', sans-serif" font-size="34" font-weight="500" letter-spacing="4" fill="url(#cjkGrad)">印迹</text>
+      </g>
+
+      <!-- Concise Subtitle -->
+      <text x="56" y="192" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="14.5" font-weight="400" fill="#CBD5E1" letter-spacing="0.1">Capture fleeting traces on iOS &amp; macOS  ·  Consolidate evolving beliefs  ·  Recall with white-box provenance</text>
+
+      <!-- Subtle Enterprise Pillar Chips -->
+      <g transform="translate(56, 224)" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11">
+        <!-- Chip 1 -->
+        <rect x="0" y="0" width="150" height="28" rx="8" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="14" cy="14" r="3" fill="#38BDF8"/>
+        <text x="24" y="17.8" fill="#94A3B8">Apple Edge Triage</text>
+
+        <!-- Chip 2 -->
+        <rect x="162" y="0" width="156" height="28" rx="8" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="176" cy="14" r="3" fill="#818CF8"/>
+        <text x="186" y="17.8" fill="#94A3B8">Single-File SQLite</text>
+
+        <!-- Chip 3 -->
+        <rect x="330" y="0" width="172" height="28" rx="8" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="344" cy="14" r="3" fill="#34D399"/>
+        <text x="354" y="17.8" fill="#94A3B8">White-Box Provenance</text>
+
+        <!-- Chip 4 -->
+        <rect x="514" y="0" width="124" height="28" rx="8" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="528" cy="14" r="3" fill="#FBBF24"/>
+        <text x="538" y="17.8" fill="#94A3B8">Local MCP 2.0</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Rounded Border (High Contrast on GitHub Light & Dark Themes) -->
+  <rect x="1" y="1" width="1198" height="318" rx="20" fill="none" stroke="url(#frameStroke)" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+  <title id="lifecycle-title">Engram 4-Stage Temporal Memory Pipeline</title>
+  <desc id="lifecycle-desc">Architectural flow diagram showing Engram's 4-stage pipeline: Edge Triage, Temporal Engram Engine, Agentic Readback, and Echo &amp; MCP Bridge, including the on-demand read_raw_trace provenance loop.</desc>
+
+  <defs>
+    <!-- Canvas Background -->
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0C1322"/>
+      <stop offset="100%" stop-color="#090F1C"/>
+    </linearGradient>
+
+    <!-- Card Surface Gradient -->
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111B30"/>
+      <stop offset="100%" stop-color="#0B1222"/>
+    </linearGradient>
+
+    <!-- Stage Accent Gradients -->
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="accent2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+
+    <linearGradient id="accent4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+
+    <!-- Connector Gradients -->
+    <linearGradient id="conn12" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <linearGradient id="conn23" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <linearGradient id="conn34" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+
+    <linearGradient id="provenanceLoop" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <linearGradient id="outerStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#475569" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Subtle Dot Grid -->
+    <pattern id="lcGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#94A3B8" opacity="0.11"/>
+    </pattern>
+
+    <!-- Card Clips for Top Accent Bars -->
+    <clipPath id="clipCard1"><rect x="32" y="58" width="260" height="218" rx="14"/></clipPath>
+    <clipPath id="clipCard2"><rect x="324" y="58" width="260" height="218" rx="14"/></clipPath>
+    <clipPath id="clipCard3"><rect x="616" y="58" width="260" height="218" rx="14"/></clipPath>
+    <clipPath id="clipCard4"><rect x="908" y="58" width="260" height="218" rx="14"/></clipPath>
+    <clipPath id="outerClip"><rect x="1" y="1" width="1198" height="338" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Background -->
+    <rect x="1" y="1" width="1198" height="338" rx="20" fill="url(#canvasBg)"/>
+    <rect x="1" y="1" width="1198" height="338" fill="url(#lcGrid)"/>
+
+    <!-- Header Bar -->
+    <g>
+      <circle cx="40" cy="30" r="3.5" fill="#38BDF8"/>
+      <text x="52" y="34" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="650" letter-spacing="1.4" fill="#CBD5E1">ENGRAM LIFECYCLE  ·  4-STAGE TEMPORAL MEMORY PIPELINE</text>
+
+      <!-- Right Legend -->
+      <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#94A3B8">
+        <circle cx="792" cy="30" r="3" fill="#38BDF8"/>
+        <text x="801" y="33.5">Edge Capture</text>
+
+        <circle cx="894" cy="30" r="3" fill="#818CF8"/>
+        <text x="903" y="33.5">SQLite Lineage</text>
+
+        <circle cx="1008" cy="30" r="3" fill="#34D399"/>
+        <text x="1017" y="33.5">Readback</text>
+
+        <circle cx="1086" cy="30" r="3" fill="#FBBF24"/>
+        <text x="1095" y="33.5">Echo / MCP</text>
+      </g>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 1: EDGE TRIAGE (x=32..292, y=58..276)                      -->
+    <!-- ================================================================ -->
+    <g id="stage-1">
+      <rect x="32" y="58" width="260" height="218" rx="14" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="32" y="58" width="260" height="3.5" fill="url(#accent1)" clip-path="url(#clipCard1)"/>
+
+      <!-- Stage Badge & Icon -->
+      <rect x="48" y="74" width="38" height="20" rx="10" fill="#0B2239" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="67" y="87.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">01</text>
+
+      <!-- Audio/Edge Waveform Icon -->
+      <g transform="translate(254, 74)" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round">
+        <line x1="2" y1="8" x2="2" y2="12"/>
+        <line x1="7" y1="4" x2="7" y2="16"/>
+        <line x1="12" y1="2" x2="12" y2="18"/>
+        <line x1="17" y1="5" x2="17" y2="15"/>
+        <line x1="22" y1="8" x2="22" y2="12"/>
+      </g>
+
+      <!-- Title & Subtitle -->
+      <text x="48" y="116" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Edge Triage</text>
+      <text x="48" y="133" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#94A3B8">iOS / macOS · On-Device Pre-Processing</text>
+
+      <line x1="48" y1="145" x2="276" y2="145" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Component Pills -->
+      <!-- Row 1: Speech + Apple FoundationModels -->
+      <rect x="48" y="155" width="228" height="32" rx="8" fill="#0D182C" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="58" y="174.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.6" font-weight="600" fill="#E2E8F0">Speech + Apple FoundationModels</text>
+
+      <!-- Row 2: @Generable structured triage -->
+      <rect x="48" y="193" width="228" height="32" rx="8" fill="#0D182C" stroke="#1E293B" stroke-width="1"/>
+      <rect x="55" y="200" width="76" height="18" rx="5" fill="#0B2740" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="0.9"/>
+      <text x="93" y="212.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#7DD3FC">@Generable</text>
+      <text x="139" y="212.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Tags &amp; Gatekeeper</text>
+
+      <!-- Row 3: Offline Queue -->
+      <rect x="48" y="231" width="228" height="30" rx="8" fill="#0A1424" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="60" cy="246" r="3" fill="#38BDF8"/>
+      <text x="70" y="249.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="500" fill="#CBD5E1">Offline Queue</text>
+      <text x="266" y="249.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">POST /traces</text>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <g>
+      <rect x="295" y="166" width="21" height="2" rx="1" fill="url(#conn12)"/>
+      <polygon points="322,167 314,162.5 314,171.5" fill="#818CF8"/>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 2: TEMPORAL ENGRAM ENGINE (x=324..584, y=58..276)          -->
+    <!-- ================================================================ -->
+    <g id="stage-2">
+      <rect x="324" y="58" width="260" height="218" rx="14" fill="url(#cardBg)" stroke="#252F4B" stroke-width="1.2"/>
+      <rect x="324" y="58" width="260" height="3.5" fill="url(#accent2)" clip-path="url(#clipCard2)"/>
+
+      <!-- Stage Badge & Icon -->
+      <rect x="340" y="74" width="38" height="20" rx="10" fill="#1A1B3E" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="359" y="87.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#C7D2FE">02</text>
+
+      <!-- Versioned Lineage Nodes Icon -->
+      <g transform="translate(544, 74)">
+        <circle cx="4" cy="14" r="3" fill="none" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="13" cy="10" r="3.2" fill="none" stroke="#818CF8" stroke-width="1.6"/>
+        <circle cx="22" cy="5" r="3.5" fill="#A855F7"/>
+        <line x1="6.8" y1="12.8" x2="10" y2="11.3" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="16" y1="8.4" x2="18.8" y2="6.7" stroke="#A855F7" stroke-width="1.5"/>
+      </g>
+
+      <!-- Title & Subtitle -->
+      <text x="340" y="116" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Temporal Engram Engine</text>
+      <text x="340" y="133" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#94A3B8">Single-File SQLite · Fact vs. Belief</text>
+
+      <line x1="340" y1="145" x2="568" y2="145" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Row 1: Immutable Trace -> Versioned Engram -->
+      <rect x="340" y="155" width="228" height="32" rx="8" fill="#10172D" stroke="#2D335B" stroke-width="1"/>
+      <text x="349" y="174.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#CBD5E1">Immutable Trace</text>
+      <text x="451" y="174.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#818CF8">→</text>
+      <text x="559" y="174.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#E0E7FF">Versioned Engram</text>
+
+      <!-- Row 2: active / superseded_by -->
+      <rect x="340" y="193" width="228" height="32" rx="8" fill="#10172D" stroke="#1E293B" stroke-width="1"/>
+      <rect x="348" y="200" width="60" height="18" rx="5" fill="#122B29" stroke="#34D399" stroke-opacity="0.45" stroke-width="0.9"/>
+      <circle cx="358" cy="209" r="2.5" fill="#34D399"/>
+      <text x="366" y="212.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#6EE7B7">active</text>
+      <text x="421" y="212.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">/</text>
+      <rect x="434" y="200" width="124" height="18" rx="5" fill="#1F1A3B" stroke="#A855F7" stroke-opacity="0.45" stroke-width="0.9"/>
+      <text x="496" y="212.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#D8B4FE">superseded_by</text>
+
+      <!-- Row 3: Single-file SQLite -->
+      <rect x="340" y="231" width="228" height="30" rx="8" fill="#0A1424" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="352" cy="246" r="3" fill="#818CF8"/>
+      <text x="362" y="249.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#CBD5E1">SQLite</text>
+      <text x="558" y="249.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">WAL · FTS5 · sqlite-vec</text>
+    </g>
+
+    <!-- Connector 2 -> 3 -->
+    <g>
+      <rect x="587" y="166" width="21" height="2" rx="1" fill="url(#conn23)"/>
+      <polygon points="614,167 606,162.5 606,171.5" fill="#34D399"/>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 3: AGENTIC READBACK (x=616..876, y=58..276)                -->
+    <!-- ================================================================ -->
+    <g id="stage-3">
+      <rect x="616" y="58" width="260" height="218" rx="14" fill="url(#cardBg)" stroke="#1B3438" stroke-width="1.2"/>
+      <rect x="616" y="58" width="260" height="3.5" fill="url(#accent3)" clip-path="url(#clipCard3)"/>
+
+      <!-- Stage Badge & Icon -->
+      <rect x="632" y="74" width="38" height="20" rx="10" fill="#0B2926" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="651" y="87.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6EE7B7">03</text>
+
+      <!-- Search / Provenance Lens Icon -->
+      <g transform="translate(838, 74)" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="9" cy="9" r="6.5"/>
+        <line x1="14" y1="14" x2="19.5" y2="19.5"/>
+        <circle cx="9" cy="9" r="2" fill="#34D399" stroke="none"/>
+      </g>
+
+      <!-- Title & Subtitle -->
+      <text x="632" y="116" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Agentic Readback</text>
+      <text x="632" y="133" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#94A3B8">White-Box Recall &amp; Citation</text>
+
+      <line x1="632" y1="145" x2="860" y2="145" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Row 1: Hybrid BM25 / Vector Recall -->
+      <rect x="632" y="155" width="228" height="32" rx="8" fill="#0B1D23" stroke="#184340" stroke-width="1"/>
+      <text x="642" y="174.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Hybrid BM25 / Vector Recall</text>
+
+      <!-- Row 2: Snapshot & Lineage Re-Ranking -->
+      <rect x="632" y="193" width="228" height="32" rx="8" fill="#0D182C" stroke="#1E293B" stroke-width="1"/>
+      <text x="642" y="212.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10.8" fill="#94A3B8">Memory Snapshot · Lineage Rank</text>
+
+      <!-- Row 3: read_raw_trace Provenance Tool -->
+      <rect x="632" y="231" width="228" height="30" rx="8" fill="#0B2221" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="642" y="249.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6EE7B7">read_raw_trace</text>
+      <text x="850" y="249.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10" fill="#A7F3D0">Provenance Tool</text>
+    </g>
+
+    <!-- Connector 3 -> 4 -->
+    <g>
+      <rect x="879" y="166" width="21" height="2" rx="1" fill="url(#conn34)"/>
+      <polygon points="906,167 898,162.5 898,171.5" fill="#FBBF24"/>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 4: ECHO & MCP BRIDGE (x=908..1168, y=58..276)              -->
+    <!-- ================================================================ -->
+    <g id="stage-4">
+      <rect x="908" y="58" width="260" height="218" rx="14" fill="url(#cardBg)" stroke="#382B1E" stroke-width="1.2"/>
+      <rect x="908" y="58" width="260" height="3.5" fill="url(#accent4)" clip-path="url(#clipCard4)"/>
+
+      <!-- Stage Badge & Icon -->
+      <rect x="924" y="74" width="38" height="20" rx="10" fill="#2E1F0B" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="943" y="87.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FDE68A">04</text>
+
+      <!-- Echo Spark Icon -->
+      <g transform="translate(1139, 84)">
+        <path d="M 0 -8.5 L 2.2 -2.2 L 8.5 0 L 2.2 2.2 L 0 8.5 L -2.2 2.2 L -8.5 0 L -2.2 -2.2 Z" fill="#FBBF24"/>
+        <circle cx="9.5" cy="-7" r="1.8" fill="#FB923C"/>
+      </g>
+
+      <!-- Title & Subtitle -->
+      <text x="924" y="116" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Echo &amp; MCP Bridge</text>
+      <text x="924" y="133" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#94A3B8">Proactive Insights &amp; IDE Context</text>
+
+      <line x1="924" y1="145" x2="1152" y2="145" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Row 1: Proactive Echo Sparks -->
+      <rect x="924" y="155" width="228" height="32" rx="8" fill="#1F1811" stroke="#53391B" stroke-width="1"/>
+      <circle cx="936" cy="171" r="3" fill="#FBBF24"/>
+      <text x="946" y="174.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#FEF3C7">Proactive Echo Sparks</text>
+
+      <!-- Row 2: Local MCP 2.0 Server -->
+      <rect x="924" y="193" width="228" height="32" rx="8" fill="#0D182C" stroke="#1E293B" stroke-width="1"/>
+      <text x="934" y="212.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Local MCP 2.0 Server</text>
+      <text x="1142" y="212.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">stdio</text>
+
+      <!-- Row 3: Cursor / Claude Code Chips -->
+      <rect x="924" y="231" width="108" height="30" rx="8" fill="#0A1424" stroke="#334155" stroke-width="1"/>
+      <circle cx="938" cy="246" r="2.8" fill="#38BDF8"/>
+      <text x="948" y="249.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#CBD5E1">Cursor</text>
+
+      <rect x="1040" y="231" width="112" height="30" rx="8" fill="#0A1424" stroke="#334155" stroke-width="1"/>
+      <circle cx="1054" cy="246" r="2.8" fill="#FB923C"/>
+      <text x="1064" y="249.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#CBD5E1">Claude Code</text>
+    </g>
+
+    <!-- ================================================================ -->
+    <!-- BOTTOM PROVENANCE FEEDBACK LOOP & INVARIANT RAIL                 -->
+    <!-- ================================================================ -->
+    <g id="provenance-loop">
+      <!-- Return path from Stage 3 (Agentic Readback) -> Stage 2 (Immutable Trace Store) -->
+      <path d="M 746 276 L 746 296 Q 746 308 734 308 L 466 308 Q 454 308 454 296 L 454 282" fill="none" stroke="url(#provenanceLoop)" stroke-width="1.6" stroke-dasharray="5 3.5"/>
+      <polygon points="454,277 449.5,284.5 458.5,284.5" fill="#818CF8"/>
+
+      <!-- Centered Pill on Return Loop -->
+      <rect x="492" y="296" width="216" height="23" rx="11.5" fill="#0C1728" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="600" y="311" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#99F6E4">read_raw_trace() → raw trace</text>
+
+      <!-- Subtle Corner Architectural Invariants -->
+      <text x="36" y="313" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">APPLE SILICON · OFFLINE-FIRST</text>
+      <text x="1164" y="313" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">ZERO HEAVY INFRA · LOCAL-FIRST</text>
+    </g>
+  </g>
+
+  <!-- Outer Crisp Rounded Frame -->
+  <rect x="1" y="1" width="1198" height="338" rx="20" fill="none" stroke="url(#outerStroke)" stroke-width="1.5"/>
+</svg>
